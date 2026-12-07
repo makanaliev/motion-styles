@@ -25,6 +25,7 @@
 | <img src="system/styles/ember-glass/cover.png" width="140"> | **Ember Glass** | тёплый почти чёрный экран, нити и клетки сзади, звёздочка Claude тянет нити к карточкам, ключевое слово горит угольком, луч по стеклу, 3D-карусель и стена клеток в финале | «что внутри + главное», анонсы системы или продукта |
 | <img src="system/styles/ios-glass/cover.png" width="140"> | **iOS Glass** | одна камера без склеек: жидкое стекло с настоящим преломлением, неоновый предмет превращается из кнопки в меню, поле, барабан и галочку, Заметки в телефоне, уведомления, взрыв цвета, логотип рисуется светом | приложения и сервисы, инструкции по шагам, анонсы |
 | <img src="system/styles/pixel-pal/cover.png" width="140"> | **Pixel Pal** | белый фон в точку, живой пиксельный мини-Клод сам делает работу в кадре: прыгает, печатает, кидает иконки в мини-кадр «ролик.mp4», жмёт «Подписаться»; шапка-подпись сверху с оранжевым словом и рукописным подчёркиванием | «как это работает» по шагам, анонс инструмента, который работает за тебя |
+| <img src="system/styles/halo/cover.png" width="140"> | **Halo** | монтаж под бит ~90 BPM: строб первых слов, тепловая фигура с золотым нимбом, 3D-кольцо из фото, перебор кадров, полёт обложек, буквы названия на каждый удар, финал с овалом ручкой | анонсы и «смотри, что я сделал», где решают музыка, ритм и фото |
 
 Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили выходят регулярно, следите за обновлениями.
 
@@ -60,7 +61,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass и Pixel Pal: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, Pixel Pal и Halo: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -89,7 +90,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ · halo/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -102,7 +103,7 @@ system/
 
 ## Лицензии
 
-Код — MIT. Рендер — HyperFrames (Apache-2.0), анимация — GSAP (бесплатная стандартная лицензия). Скрипты генерации звуков взяты из Herk Edit Kit (Nate Herk, MIT). Шрифты Onest, Montserrat, Unbounded, Oswald, JetBrains Mono, Great Vibes, Marck Script, Bad Script, Caveat, Lobster — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Звуки — Kenney (CC0) и свои синтезированные; в стилях Live Code и Ember Glass музыка и вжухи Mixkit; иконки Lucide (ISC) (бесплатная лицензия). Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Код — MIT. Рендер — HyperFrames (Apache-2.0), анимация — GSAP (бесплатная стандартная лицензия). Скрипты генерации звуков взяты из Herk Edit Kit (Nate Herk, MIT). Шрифты Onest, Montserrat, Unbounded, Oswald, JetBrains Mono, Great Vibes, Marck Script, Bad Script, Caveat, Lobster — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Звуки — Kenney (CC0) и свои синтезированные; в стилях Live Code, Ember Glass, iOS Glass и Halo музыка и вжухи Mixkit; иконки Lucide (ISC) (бесплатная лицензия). Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 
 ## English
@@ -118,6 +119,7 @@ system/
 - **Ember Glass**: warm near-black with drifting threads and cells; the Claude spark pulls threads to cards on their words, key words glow like embers, a light beam runs along the glass; points gather into a glass plate that becomes a 3D carousel, ending on a wall of cells and a pill.
 - **iOS Glass**: one continuous camera, no hard cuts: real liquid glass with edge refraction, a neon object that morphs from button to menu, field, picker and checkmark, Notes inside a phone, notifications, a colour burst, and a logo drawn with light. Built on the shared `visual/ios.css` + `ios.js` library.
 - **Pixel Pal**: white dotted paper and a living pixel mini-Claude who does the work on screen: jumps, types, throws icons into a tiny "video.mp4" frame and hits Subscribe; header captions at the top with an orange key word and a hand-drawn underline. Made for step-by-step "how it works" videos.
+- **Halo**: cut to a ~90 BPM beat: a strobe of the first words, a thermal figure with a golden halo, a 3D ring of photos, rapid frame flips, flying covers, title letters on every beat and a hand-drawn oval in the finale. For launches and "look what I made" videos driven by music, rhythm and photos.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
 
