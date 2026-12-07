@@ -63,7 +63,7 @@
 |---|---|
 | **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, Pixel Pal и Halo: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
-| **Материалы** | шрифты, 3D-эмодзи, хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
+| **Материалы** | шрифты, 3D-эмодзи, эмодзи Apple (скачиваются у вас одной командой), хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
 | **Хук** | автопроверка после каждой правки |
 | **Память** | папка `память/` у вас: правила, решения, уроки, статус роликов |
@@ -93,9 +93,20 @@ system/
   styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ · halo/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
-  tools/       new-reel.mjs · check-reel.mjs · transcribe.py · voice-receiver.py · генераторы звуков
+  tools/       new-reel.mjs · check-reel.mjs · apple-emoji.mjs · transcribe.py · voice-receiver.py · генераторы звуков
   memory-template/   пустые файлы памяти, копируются к вам при первом запуске
 ```
+
+## Эмодзи Apple
+
+Эмодзи как в айфоне 🔥🍑🚀 можно ставить в свои ролики. В репозитории их нет: это рисунки Apple, раздавать их нельзя. Скрипт сам скачает их к вам на компьютер (один раз, ~100 МБ, в `system/cache/`, в git не уходит) и положит нужные в ролик:
+
+```
+node <плагин>/system/tools/apple-emoji.mjs video-projects/01-tema fire peach 🚀
+node <плагин>/system/tools/apple-emoji.mjs --find heart
+```
+
+Файлы появятся в `assets/emoji-apple/`. Или просто скажите Claude: «поставь эмодзи Apple 🍑 после слова „какой в“». Размер картинок 64×64: в кадре держите их не крупнее ~100 px, в строке текста. Для крупного эмодзи на весь экран берите 3D-эмодзи Fluent. Права на картинки у Apple, используете на свой риск.
 
 ## Свой стиль
 
@@ -122,6 +133,8 @@ system/
 - **Halo**: cut to a ~90 BPM beat: a strobe of the first words, a thermal figure with a golden halo, a 3D ring of photos, rapid frame flips, flying covers, title letters on every beat and a hand-drawn oval in the finale. For launches and "look what I made" videos driven by music, rhythm and photos.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
+
+**Apple emoji.** Not shipped (Apple's artwork can't be redistributed). `node system/tools/apple-emoji.mjs <reel> fire peach 🚀` downloads them once to your machine (`system/cache/`, git-ignored) and copies the ones you need into the reel. 64×64 px: keep them small, inline with text. Use at your own risk.
 
 **It remembers your taste.** Approvals, rejections and lessons go into a `память/` (memory) folder in your project, so the next video starts where the last one ended.
 
