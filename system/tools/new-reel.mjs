@@ -48,7 +48,7 @@ const dst = join(ROOT, 'video-projects', slug);
 const sysAssets = join(dst, 'assets', 'system');
 const copyVisual = () => {
   mkdirSync(sysAssets, { recursive: true });
-  for (const f of ['tokens.css', 'components.css', 'moves.js', 'paper.css', 'paper.js', 'fonts.css']) cpSync(join(SYS, 'visual', f), join(sysAssets, f));
+  for (const f of ['tokens.css', 'components.css', 'moves.js', 'paper.css', 'paper.js', 'fonts.css', 'ios.css', 'ios.js']) cpSync(join(SYS, 'visual', f), join(sysAssets, f));
 };
 
 if (args.includes('--update')) {

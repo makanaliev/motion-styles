@@ -1,0 +1,234 @@
+/* Motion Styles · библиотека iOS / macOS (стиль iOS Glass).
+   Подключение: <link rel="stylesheet" href="assets/system/ios.css"> + assets/system/ios.js.
+   Всё строится из настоящих приёмов интерфейса Apple: жидкое стекло, окна, пузыри, баннеры, барабан, клавиши.
+   Логотипы приложений — только настоящие (assets/logos), иконки — Lucide (assets/icons) через .ic маской.
+   Описание каждого элемента: system/styles/ios-glass/STYLE.md */
+
+:root{
+  --ios-blue:#0a84ff; --ios-blue2:#2f7dff; --ios-green:#30d158; --ios-red:#ff453a; --ios-yellow:#e5a50a;
+  --ios-ink:#111318; --ios-mut:#8a8f98; --ios-paper:#f7f7f4; --ios-sel:rgba(10,132,255,.22);
+  --ios-font:Onest,-apple-system,sans-serif;
+}
+
+/* ---------- иконка Lucide любым цветом: <i class="ic" style="--i:url(assets/icons/mic.svg)"></i> ---------- */
+.ic{display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;vertical-align:middle;flex:none}
+
+/* ---------- обои ---------- */
+.ios-wp{position:absolute;inset:0;overflow:hidden}
+.ios-wp i{position:absolute;display:block}
+/* 1. «трубки»: голубые стеклянные ленты (как обои iOS 26) */
+.ios-wp.tubes{background:linear-gradient(170deg,#dfe9ff 0%,#a9c4ff 45%,#6f98f6 100%)}
+.ios-wp.tubes i{width:300px;height:2600px;top:-340px;border-radius:150px;transform:rotate(18deg);
+  background:linear-gradient(90deg,#5b86ef 0%,#8db0ff 30%,#d7e4ff 48%,#86a9fb 62%,#3f6ee3 100%);
+  box-shadow:inset -18px 0 40px rgba(20,50,160,.35),inset 14px 0 30px rgba(255,255,255,.5),0 40px 90px rgba(30,60,170,.35)}
+.ios-wp.tubes i:nth-child(1){left:-260px}.ios-wp.tubes i:nth-child(2){left:40px;top:-560px}
+.ios-wp.tubes i:nth-child(3){left:340px;top:-200px}.ios-wp.tubes i:nth-child(4){left:640px;top:-640px}
+.ios-wp.tubes i:nth-child(5){left:940px;top:-260px}.ios-wp.tubes i:nth-child(6){left:1240px;top:-520px}
+/* 2. «волны»: синие и бирюзовые стеклянные волны (ролик 06) */
+.ios-wp.waves{background:#031027}
+.ios-wp.waves i{border-radius:50%}
+.ios-wp.waves i:nth-child(1){width:1900px;height:1900px;left:-1180px;top:880px;background:radial-gradient(circle at 72% 28%,#33f0cf 0%,#0fb39a 26%,#077a7c 52%,#043a52 78%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.2),0 0 140px rgba(0,200,210,.35)}
+.ios-wp.waves i:nth-child(2){width:1800px;height:2500px;left:330px;top:-980px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 24px,rgba(255,255,255,0) 24px 72px),radial-gradient(ellipse at 28% 72%,#4a90ff 0%,#1650d6 38%,#0a2368 74%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.24),0 0 120px rgba(40,110,255,.4)}
+.ios-wp.waves i:nth-child(3){width:1500px;height:1500px;left:640px;top:1320px;background:radial-gradient(circle at 30% 30%,#29b6ff 0%,#0b5fd0 45%,#062a6e 80%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.2)}
+/* 3. «ночь»: тёмно-синее свечение (промо приложения, 3D-телефоны) */
+.ios-wp.night{background:radial-gradient(ellipse 90% 60% at 20% 30%,#1338d8 0%,#0a1c7a 35%,#060b26 70%,#03050d 100%)}
+.ios-wp.night i{border-radius:50%;border:70px solid rgba(40,90,255,.16);left:50%;top:50%;transform:translate(-50%,-50%)}
+.ios-wp.night i:nth-child(1){width:900px;height:900px}.ios-wp.night i:nth-child(2){width:1500px;height:1500px}.ios-wp.night i:nth-child(3){width:2100px;height:2100px}
+/* 4. «бумага»: тёплый белый лист (Заметки, финал с логотипом) */
+.ios-wp.paper{background:var(--ios-paper)}
+.ios-vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.35) 100%);pointer-events:none}
+
+/* ---------- жидкое стекло ---------- */
+.ios-glass{position:absolute;border-radius:48px;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.42);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 12px rgba(0,0,0,.16),0 30px 80px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8)}
+.ios-glass.light{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.55));color:var(--ios-ink);border-color:rgba(255,255,255,.9)}
+.ios-glass.dark{background:linear-gradient(180deg,rgba(40,44,56,.62),rgba(20,22,30,.5));border-color:rgba(255,255,255,.18)}
+/* круглая стеклянная кнопка с иконкой */
+.ios-btn{position:absolute;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:54px}
+/* стеклянный ярлык-контакт «M Mom» */
+.ios-chip{position:absolute;display:flex;align-items:center;gap:16px;padding:12px 30px 12px 12px;border-radius:60px;font:600 38px/1 var(--ios-font);white-space:nowrap}
+.ios-ava{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 32px/1 var(--ios-font);color:#fff;flex:none;background:linear-gradient(180deg,#ff8ab0,#e84c86)}
+.ios-ava.b{background:linear-gradient(180deg,#6a7390,#3d4459)}.ios-ava.g{background:linear-gradient(180deg,#7fe0b0,#2fb67a)}.ios-ava.o{background:linear-gradient(180deg,#ffc06a,#f08a1c)}
+
+/* ---------- крупный текст с кареткой ---------- */
+.ios-big{position:absolute;left:80px;right:80px;font:600 110px/1.04 var(--ios-font);letter-spacing:-3px;color:#fff;white-space:pre-wrap}
+.ios-big:not(.ink){text-shadow:0 4px 30px rgba(10,30,110,.35)}
+.ios-big.ink{color:var(--ios-ink)}
+.ios-big.c{text-align:center}
+.ios-caret{display:inline-block;width:7px;height:.9em;margin-left:6px;vertical-align:-.08em;background:var(--ios-blue);border-radius:4px}
+.ios-big:not(.ink) .ios-caret{background:#fff}
+.ios-sub{position:absolute;left:80px;right:80px;font:500 52px/1.2 var(--ios-font);color:var(--ios-blue)}
+
+/* ---------- окно macOS ---------- */
+.ios-win{position:absolute;border-radius:34px;background:#fff;color:var(--ios-ink);overflow:hidden;
+  box-shadow:0 2px 0 rgba(255,255,255,.8) inset,0 50px 120px rgba(10,20,60,.35),0 0 0 1.5px rgba(0,0,0,.06)}
+.ios-win .bar{height:78px;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:1.5px solid #eceef2;font:600 28px/1 var(--ios-font);color:#6b7080}
+.ios-win .bar b{flex:1;text-align:center;font-weight:600;margin-right:90px}
+.ios-win .tl{width:22px;height:22px;border-radius:50%;background:#ff5f57;flex:none}
+.ios-win .tl:nth-child(2){background:#febc2e}.ios-win .tl:nth-child(3){background:#28c840}
+.ios-win .body{padding:34px 40px;font:500 36px/1.35 var(--ios-font)}
+.ios-win .send{position:absolute;right:30px;bottom:26px;padding:16px 34px;border-radius:40px;background:var(--ios-blue);color:#fff;font:600 30px/1 var(--ios-font)}
+
+/* ---------- док ---------- */
+.ios-dock{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:18px;padding:16px 22px;border-radius:44px}
+.ios-dock img,.ios-dock .app{width:92px;height:92px;border-radius:24px;background:#fff;padding:16px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+
+/* ---------- значок приложения с бейджем ---------- */
+.ios-app{position:absolute;width:220px;height:220px;border-radius:56px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.ios-app img{width:62%;height:62%}
+.ios-app .badge{position:absolute;right:-18px;top:-18px;min-width:76px;height:76px;padding:0 20px;border-radius:40px;background:var(--ios-red);color:#fff;font:700 44px/76px var(--ios-font);text-align:center}
+.ios-app .name{position:absolute;top:250px;left:-100px;right:-100px;text-align:center;font:500 40px/1 var(--ios-font);color:inherit}
+
+/* ---------- пузыри iMessage ---------- */
+.ios-bub{position:absolute;max-width:760px;padding:26px 38px;border-radius:46px;font:500 46px/1.25 var(--ios-font)}
+.ios-bub.me{right:70px;background:var(--ios-blue);color:#fff;border-bottom-right-radius:14px}
+.ios-bub.them{left:70px;background:#e9e9eb;color:var(--ios-ink);border-bottom-left-radius:14px}
+.ios-dots{position:absolute;left:70px;display:flex;gap:12px;padding:30px 34px;border-radius:44px;background:#e9e9eb}
+.ios-dots i{width:22px;height:22px;border-radius:50%;background:#8e8e93}
+
+/* ---------- баннер-уведомление ---------- */
+.ios-ban{position:absolute;left:50px;right:50px;height:168px;border-radius:52px;display:flex;align-items:center;gap:28px;padding:0 36px}
+.ios-ban .ap{width:96px;height:96px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ios-ban .ap img{width:64%;height:64%}
+.ios-ban .tx{flex:1;min-width:0}
+.ios-ban .tx b{display:block;font:700 40px/1.15 var(--ios-font)}
+.ios-ban .tx span{display:block;font:500 36px/1.25 var(--ios-font);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ios-ban .tm{align-self:flex-start;margin-top:34px;font:500 30px/1 var(--ios-font);opacity:.6}
+
+/* ---------- барабан выбора ---------- */
+.ios-pick{position:absolute;left:0;right:0;height:640px;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.ios-pick .lead{position:absolute;left:110px;top:260px;font:500 64px/120px var(--ios-font);color:var(--ios-mut)}
+.ios-pick .reel{position:absolute;left:330px;top:260px}
+.ios-pick .it{height:120px;display:flex;align-items:center;gap:24px;font:600 84px/1 var(--ios-font);letter-spacing:-2px;color:var(--ios-ink);transform-origin:0 50%}
+.ios-pick .it .ios-ava{width:84px;height:84px;font-size:40px}
+
+/* ---------- стеклянная клавиатура ---------- */
+.ios-kb{position:absolute;left:30px;right:30px;padding:26px 14px 30px;border-radius:56px}
+.ios-kb .kr{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
+.ios-kb .k{width:84px;height:116px;border-radius:22px;background:rgba(255,255,255,.55);font:500 50px/116px var(--ios-font);text-align:center;color:var(--ios-ink);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.ios-kb .k.on{background:#fff;transform:scale(1.18) translateY(-14px);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.ios-field{position:absolute;left:60px;right:60px;height:200px;border-radius:52px;padding:40px 46px;font:600 76px/1 var(--ios-font);letter-spacing:-1px}
+
+/* ---------- курсор macOS с ярлыком ---------- */
+.ios-cur{position:absolute;left:0;top:0;width:64px;height:64px;z-index:50;pointer-events:none}
+.ios-cur svg{width:64px;height:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.ios-cur .tag{position:absolute;left:52px;top:52px;padding:10px 20px;border-radius:18px;background:var(--ios-blue);color:#fff;font:600 28px/1 var(--ios-font);white-space:nowrap}
+.ios-cur .clk{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:4px solid var(--ios-blue);opacity:0}
+
+/* ---------- выделение текста ---------- */
+.ios-sel{position:relative;display:inline-block}
+.ios-sel .box{position:absolute;inset:-6px -10px;background:var(--ios-sel);border:3px solid var(--ios-blue);border-radius:8px;transform-origin:0 50%;transform:scaleX(0)}
+.ios-sel .box:before,.ios-sel .box:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--ios-blue)}
+.ios-sel .box:before{left:-10px;top:-12px}.ios-sel .box:after{right:-10px;bottom:-12px}
+
+/* ---------- Заметки ---------- */
+.ios-notes{position:absolute;inset:0;background:#fff;color:var(--ios-ink)}
+.ios-notes .nh{position:absolute;left:60px;right:60px;top:120px;display:flex;align-items:center;gap:22px;font:500 38px/1 var(--ios-font);color:var(--ios-yellow)}
+.ios-notes .nh .sp{flex:1}
+.ios-notes .nh .ic{font-size:44px}
+.ios-notes .nt{position:absolute;left:70px;top:250px;font:800 96px/1 var(--ios-font);letter-spacing:-2px}
+.ios-notes .rows{position:absolute;left:70px;right:70px;top:420px;display:flex;flex-direction:column;gap:40px}
+.ios-notes .row{display:flex;gap:26px;align-items:flex-start;font:600 54px/1.25 var(--ios-font)}
+.ios-notes .rd{flex:none;width:50px;height:50px;margin-top:10px;border-radius:50%;border:4px solid #c9ced6;position:relative}
+.ios-notes .rd i{position:absolute;inset:6px;border-radius:50%;background:var(--ios-blue);transform:scale(0)}
+
+/* ---------- 3D-телефон ---------- */
+.ios-phone{position:absolute;width:560px;height:1160px;border-radius:92px;background:#0b0d12;padding:22px;
+  box-shadow:inset 0 0 0 5px #3a3f4b,inset 0 0 0 9px #11141a,0 0 0 2px rgba(255,255,255,.25),0 60px 140px rgba(0,0,0,.6),0 0 90px rgba(40,100,255,.25)}
+.ios-phone .scr{position:absolute;inset:22px;border-radius:72px;overflow:hidden;background:#000;color:#fff}
+.ios-phone .isl{position:absolute;left:50%;top:44px;width:170px;height:50px;margin-left:-85px;border-radius:30px;background:#000;z-index:3}
+.ios-phone .sb{position:absolute;left:56px;right:50px;top:50px;display:flex;justify-content:space-between;font:600 32px/1 var(--ios-font)}
+
+/* ---------- папка со свечением (ролик 06) ---------- */
+.ios-fold{position:absolute;left:330px;top:640px;width:420px;height:360px}
+.ios-fold .bk{position:absolute;left:0;top:40px;width:420px;height:320px;border-radius:34px;background:linear-gradient(160deg,#3c8dff,#1756d8);box-shadow:0 0 70px rgba(47,139,255,.85),0 0 160px rgba(47,139,255,.45)}
+.ios-fold .tab{position:absolute;left:0;top:0;width:180px;height:80px;border-radius:26px 26px 0 0;background:#2f78f0}
+.ios-fold .fr{position:absolute;left:-14px;top:110px;width:448px;height:262px;border-radius:30px;background:linear-gradient(170deg,rgba(140,200,255,.95),rgba(40,120,255,.92));border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 20px 50px rgba(0,30,120,.5);transform-origin:50% 100%}
+.ios-fold .num{position:absolute;left:0;right:0;top:40px;text-align:center;font:800 190px/1 var(--ios-font);color:#fff;text-shadow:0 0 30px rgba(170,215,255,.9);letter-spacing:-6px}
+
+/* ---------- волна звука и кольцо точек ---------- */
+.ios-ripple{position:absolute;width:300px;height:300px}
+.ios-ripple .r{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(255,255,255,.06)}
+.ios-ripple .core{position:absolute;inset:80px;border-radius:50%;background:#fff;color:var(--ios-blue);display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 10px 30px rgba(0,40,140,.3)}
+.ios-dotring{position:absolute;width:700px;height:700px}
+.ios-dotring i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%}
+
+/* ---------- лист-шторка и вспышка ---------- */
+.ios-sheet{position:absolute;inset:0;background:var(--ios-paper);border-radius:80px 80px 0 0}
+.ios-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+
+/* «липкое» слияние (капли стекла): filter:url(#ios-goo) на обёртке — svg-фильтр кладёт ios.js сам */
+.ios-goo{filter:url(#ios-goo)}
+
+/* =================== v2: премиальные приёмы (по рефам 1–5, 2026-12-06) =================== */
+/* сцена с камерой: .ios-stage (перспектива) > .ios-cam (двигает I.cam) > слои */
+.ios-stage{position:absolute;inset:0;perspective:2400px;perspective-origin:50% 45%;overflow:hidden}
+.ios-cam{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}
+.ios-layer{position:absolute;inset:0}
+/* тёмный фон со светом */
+.ios-wp.dark{background:radial-gradient(ellipse 70% 45% at 50% 42%,#14173a 0%,#080a18 55%,#04050b 100%)}
+/* жидкое стекло с настоящим преломлением краёв: I.liquid(el) строит линзу под размер элемента */
+.ios-liquid{position:absolute;border-radius:999px;
+  box-shadow:inset 0 3px 1px rgba(255,255,255,.9),inset 0 -2px 2px rgba(255,255,255,.4),inset 3px 0 2px rgba(255,255,255,.25),inset -3px 0 2px rgba(255,255,255,.25),inset 0 0 44px rgba(255,255,255,.22),0 30px 70px rgba(10,30,90,.3)}
+/* блик, который пробегает по предмету (I.sheen) */
+.ios-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.ios-sheen i{position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}
+/* свет-подложка за предметом, меняет цвет (I.halo) */
+.ios-halo{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(120,90,255,.55) 0%,rgba(80,60,220,.22) 35%,rgba(0,0,0,0) 68%);pointer-events:none}
+/* неоновая кнопка: тёмная середина, переливающийся ободок, свечение */
+.ios-neon{position:absolute;display:flex;align-items:center;justify-content:center;gap:18px;color:#fff;font:600 54px/1 var(--ios-font);white-space:nowrap;
+  border:4px solid transparent;border-radius:80px;
+  background:linear-gradient(180deg,#171a2c,#0c0e1a) padding-box,linear-gradient(120deg,#8a6bff,#3aa0ff 45%,#c46bff) border-box;
+  box-shadow:0 0 40px rgba(130,100,255,.55),0 0 120px rgba(90,80,255,.25),inset 0 2px 0 rgba(255,255,255,.12)}
+.ios-neon .fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#3d5bff,#7b4dff 60%,#c58bff);transform-origin:0 50%;transform:scaleX(0)}
+.ios-neon > *{position:relative}
+/* кольца-эхо вокруг нажатой кнопки (I.echo) */
+.ios-echo{position:absolute;border:3px solid rgba(150,130,255,.8);border-radius:inherit;inset:-4px;pointer-events:none;opacity:0}
+/* тёмная стеклянная карточка (меню, поле, барабан) */
+.ios-card{position:absolute;border-radius:44px;color:#fff;overflow:hidden;
+  background:linear-gradient(180deg,rgba(40,42,60,.82),rgba(18,19,30,.9));border:2px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 40px 100px rgba(0,0,0,.55),0 0 80px rgba(110,90,255,.18)}
+.ios-card .row{display:flex;align-items:center;gap:30px;height:104px;padding:0 44px;font:600 44px/1 var(--ios-font)}
+.ios-card .row .ic{font-size:46px;opacity:.85}
+.ios-card .hl{position:absolute;left:14px;right:14px;height:96px;border-radius:30px;background:rgba(90,110,255,.28);box-shadow:0 0 40px rgba(90,110,255,.35)}
+/* курсор-рука */
+.ios-hand{position:absolute;left:0;top:0;width:96px;height:96px;z-index:60;color:#fff;font-size:96px;filter:drop-shadow(0 0 2px #000) drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+/* гигантское слово: svg <text class="ios-giant"> с градиентом и пунктирным контуром */
+.ios-giant{font:800 400px/1 var(--ios-font);letter-spacing:-14px}
+.ios-giant .ol{stroke:rgba(255,255,255,.95);stroke-width:4;stroke-dasharray:14 10;paint-order:stroke}
+/* буквы со свечением (I.glowText) */
+.ios-glow span{display:inline-block}
+/* взрыв цвета: круг во весь экран с кольцами (I.burstFill) */
+.ios-burst{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;
+  background:radial-gradient(circle,#c9a8ff 0%,#8a5cff 30%,#4a3bff 62%,#2a2fd8 100%)}
+.ios-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:3px solid rgba(255,255,255,.75);pointer-events:none}
+
+/* =================== v3: плашки по рефу 5 (мессенджер) и папка/карта по ролику 06 =================== */
+/* пузырь, который растёт вместе с текстом (I.grow) */
+.ios-grow{position:absolute;display:inline-block;max-width:820px;padding:30px 40px 34px;border-radius:48px;color:#fff;font:500 50px/1.25 var(--ios-font);white-space:pre-wrap;
+  background:linear-gradient(180deg,#4d8dff,#1f5fff);box-shadow:0 20px 60px rgba(30,90,255,.45),inset 0 2px 0 rgba(255,255,255,.35)}
+.ios-grow .stamp{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px;font:500 28px/1 var(--ios-font);opacity:0}
+.ios-grow .ios-caret{background:#fff}
+/* капсула, которая раскрывается в карточку (I.unfold), строки проявляются по очереди */
+.ios-unf{position:absolute;overflow:hidden;border-radius:52px;color:#111318;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(246,248,252,.78));border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 40px 100px rgba(20,40,110,.22),inset 0 2px 0 #fff;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+.ios-unf .r{display:flex;align-items:center;gap:26px;padding:0 44px;height:120px;font:600 46px/1 var(--ios-font)}
+.ios-unf .r .ck{margin-left:auto;width:52px;height:52px;border-radius:50%;background:#30d158;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+.ios-unf .hd{padding:34px 44px 10px;font:500 32px/1 var(--ios-font);color:#8a8f98}
+/* ряд кнопок-чипов, едет вбок (I.chips) */
+.ios-chips{position:absolute;display:flex;gap:22px;white-space:nowrap}
+.ios-chips .c{position:relative;display:flex;align-items:center;gap:16px;padding:0 40px;height:110px;border-radius:55px;font:600 42px/1 var(--ios-font);color:#1b2a55;overflow:hidden;
+  background:rgba(255,255,255,.8);border:2px solid #fff;box-shadow:0 14px 40px rgba(20,40,110,.15)}
+.ios-chips .c .fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#2f7dff,#6aa8ff);transform-origin:0 50%;transform:scaleX(0)}
+.ios-chips .c > *{position:relative}
+/* панель реакций (I.reactions) */
+.ios-react{position:absolute;display:flex;gap:18px;padding:16px 26px;border-radius:60px;background:rgba(255,255,255,.88);box-shadow:0 20px 60px rgba(10,20,80,.3)}
+.ios-react img{width:84px;height:84px}
+/* стеклянная карта со свечением по краю (ролик 06, «Visa»-плашка) */
+.ios-gcard{position:absolute;border-radius:44px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.55);
+  box-shadow:0 0 0 2px rgba(255,120,220,.35),0 0 50px rgba(255,90,210,.55),0 0 120px rgba(120,90,255,.45),inset 0 2px 0 rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}

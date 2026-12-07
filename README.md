@@ -23,6 +23,8 @@
 | <img src="system/styles/weave/cover.png" width="140"> | **Weave** | тёмный холст, белые нити и синий огонёк, карточки появляются на нитях ровно на своих словах, сцены сменяет пучок нитей | «много разного → одно целое», инструменты и процессы |
 | <img src="system/styles/live-code/cover.png" width="140"> | **Live Code** | весь текст печатается кодом в тёмном редакторе, камера плывёт за курсором с размытием, пункты встают карточками на оранжевом закате и подключаются к шару «claude» 1/5 → 5/5 | «5 скиллов / фишек / шагов», ролики про ИИ и код |
 | <img src="system/styles/ember-glass/cover.png" width="140"> | **Ember Glass** | тёплый почти чёрный экран, нити и клетки сзади, звёздочка Claude тянет нити к карточкам, ключевое слово горит угольком, луч по стеклу, 3D-карусель и стена клеток в финале | «что внутри + главное», анонсы системы или продукта |
+| <img src="system/styles/ios-glass/cover.png" width="140"> | **iOS Glass** | одна камера без склеек: жидкое стекло с настоящим преломлением, неоновый предмет превращается из кнопки в меню, поле, барабан и галочку, Заметки в телефоне, уведомления, взрыв цвета, логотип рисуется светом | приложения и сервисы, инструкции по шагам, анонсы |
+| <img src="system/styles/pixel-pal/cover.png" width="140"> | **Pixel Pal** | белый фон в точку, живой пиксельный мини-Клод сам делает работу в кадре: прыгает, печатает, кидает иконки в мини-кадр «ролик.mp4», жмёт «Подписаться»; шапка-подпись сверху с оранжевым словом и рукописным подчёркиванием | «как это работает» по шагам, анонс инструмента, который работает за тебя |
 
 Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили выходят регулярно, следите за обновлениями.
 
@@ -58,7 +60,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code и Ember Glass: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass и Pixel Pal: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -87,7 +89,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -114,6 +116,8 @@ system/
 - **Weave**: a dark canvas with thin white threads and a blue spark; icon cards appear on the threads exactly on their words, a bundle of threads wipes between scenes.
 - **Live Code**: the whole script is typed as code in a dark editor; the camera follows the cursor with depth of field and motion blur; each point rises as a card on an orange sunset and plugs into a glowing "claude" orb (1/5 → 5/5).
 - **Ember Glass**: warm near-black with drifting threads and cells; the Claude spark pulls threads to cards on their words, key words glow like embers, a light beam runs along the glass; points gather into a glass plate that becomes a 3D carousel, ending on a wall of cells and a pill.
+- **iOS Glass**: one continuous camera, no hard cuts: real liquid glass with edge refraction, a neon object that morphs from button to menu, field, picker and checkmark, Notes inside a phone, notifications, a colour burst, and a logo drawn with light. Built on the shared `visual/ios.css` + `ios.js` library.
+- **Pixel Pal**: white dotted paper and a living pixel mini-Claude who does the work on screen: jumps, types, throws icons into a tiny "video.mp4" frame and hits Subscribe; header captions at the top with an orange key word and a hand-drawn underline. Made for step-by-step "how it works" videos.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
 

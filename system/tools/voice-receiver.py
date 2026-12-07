@@ -1,5 +1,5 @@
 """Motion Styles · приёмник озвучки из браузера (ElevenLabs в панели браузера не сохраняет файлы на диск).
-Запуск:  python <плагин>/system/tools/voice-receiver.py video-projects/01-tema/voice
+Запуск:  python <плагин>/system/tools/voice-receiver.py video-projects/01-tema/voice [порт]
 Слушает только 127.0.0.1:8765. В странице ElevenLabs:
   fetch(audio.src).then(r=>r.blob()).then(b=>fetch('http://127.0.0.1:8765/take1.mp3',{method:'POST',body:b}))
 Файл сохраняется в указанную папку. Имя — из пути запроса (только буквы, цифры, _ - .).
@@ -40,9 +40,10 @@ class Exclusive(HTTPServer):
     allow_reuse_address = False
 
 
+PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 8765  # второй аргумент — свой порт, если 8765 занят
 try:
-    srv = Exclusive(("127.0.0.1", 8765), H)
+    srv = Exclusive(("127.0.0.1", PORT), H)
 except OSError:
-    sys.exit("Порт 8765 занят: где-то работает старый приёмник. Останови его и запусти снова.")
-print("listening 127.0.0.1:8765 ->", OUT, flush=True)
+    sys.exit(f"Порт {PORT} занят: где-то работает старый приёмник. Останови его или дай другой порт вторым аргументом.")
+print(f"listening 127.0.0.1:{PORT} ->", OUT, flush=True)
 srv.serve_forever()

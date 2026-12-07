@@ -187,7 +187,7 @@ def fx(name, t, gain, pan=0.0):
     if t >= NEVER / 2:
         return
     if name not in S:
-        S[name] = load(f"assets/sfx_soft/{name}.wav").mean(1)
+        S[name] = load(f"assets/sfx_real/{name[5:]}.wav" if name.startswith("real/") else f"assets/sfx_soft/{name}.wav").mean(1)  # "real/имя" — живые звуки
     s = S[name]
     i = int(max(0, t) * SR)
     if i >= N:

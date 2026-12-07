@@ -16,7 +16,7 @@ SCENES = [
 ]
 # Исправления распознанных слов для субтитров: {"как распозналось": "как показать"}
 FIX = {}
-# Звуки: ("soft/имя" — мягкий набор assets/sfx_soft, или имя из assets/sfx; без .wav, время, громкость). Время через C["имя"]; S — начала сцен.
+# Звуки: ("soft/имя" — мягкий набор assets/sfx_soft, "real/имя" — живые звуки assets/sfx_real, или имя из assets/sfx; без .wav, время, громкость). Время через C["имя"]; S — начала сцен.
 def SFX(C, S):
     return [("soft/swipe", .05, .45)] + [("soft/whoosh", s - .2, .45) for s in S[1:-1]]
 CAP_CHARS = 24                              # субтитры: не больше знаков в строке
@@ -95,7 +95,7 @@ lanes = {6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0}
 AUD = []
 for n, (name, t, vol) in enumerate(sorted(SFX(C, S), key=lambda x: x[1]), 1):
     t = max(0.0, round(t, 3))
-    path = f"assets/sfx_soft/{name[5:]}.wav" if name.startswith("soft/") else f"assets/sfx/{name}.wav"
+    path = f"assets/sfx_soft/{name[5:]}.wav" if name.startswith("soft/") else f"assets/sfx_real/{name[5:]}.wav" if name.startswith("real/") else f"assets/sfx/{name}.wav"
     try:
         with wave.open(path) as wf:
             dur = round(wf.getnframes() / wf.getframerate(), 3)

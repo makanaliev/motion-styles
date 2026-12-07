@@ -13,7 +13,7 @@ KEYS = [("k1", "первое"), ("k2", "второе")]
 KEYW = re.compile(r"^(100|главное)$", re.I)
 # Исправления распознанных слов для подписи: {"как распозналось": "как показать"}
 FIX = {}
-# Звуки: ("soft/имя" — мягкий набор assets/sfx_soft, или имя из assets/sfx; без .wav, время, громкость). Время через C["имя"].
+# Звуки: ("soft/имя" — мягкий набор assets/sfx_soft, "real/имя" — живые звуки assets/sfx_real, или имя из assets/sfx; без .wav, время, громкость). Время через C["имя"].
 def SFX(C):
     return [("soft/swipe", .05, .45), ("soft/confirm", C.get("k1", 1) + .3, .45)]
 GROUP_MIN = 4                              # подпись: делить на запятой, если в куске уже столько слов
@@ -82,7 +82,7 @@ lanes = {6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0}
 AUD = []
 for n, (name, t, vol) in enumerate(sorted(SFX(C), key=lambda x: x[1]), 1):
     t = max(0.0, round(t, 3))
-    path = f"assets/sfx_soft/{name[5:]}.wav" if name.startswith("soft/") else f"assets/sfx/{name}.wav"
+    path = f"assets/sfx_soft/{name[5:]}.wav" if name.startswith("soft/") else f"assets/sfx_real/{name[5:]}.wav" if name.startswith("real/") else f"assets/sfx/{name}.wav"
     try:
         with wave.open(path) as wf:
             dur = round(wf.getnframes() / wf.getframerate(), 3)
