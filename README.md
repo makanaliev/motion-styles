@@ -26,6 +26,7 @@
 | <img src="system/styles/ios-glass/cover.png" width="140"> | **iOS Glass** | одна камера без склеек: жидкое стекло с настоящим преломлением, неоновый предмет превращается из кнопки в меню, поле, барабан и галочку, Заметки в телефоне, уведомления, взрыв цвета, логотип рисуется светом | приложения и сервисы, инструкции по шагам, анонсы |
 | <img src="system/styles/pixel-pal/cover.png" width="140"> | **Pixel Pal** | белый фон в точку, живой пиксельный мини-Клод сам делает работу в кадре: прыгает, печатает, кидает иконки в мини-кадр «ролик.mp4», жмёт «Подписаться»; шапка-подпись сверху с оранжевым словом и рукописным подчёркиванием | «как это работает» по шагам, анонс инструмента, который работает за тебя |
 | <img src="system/styles/halo/cover.png" width="140"> | **Halo** | монтаж под бит ~90 BPM: строб первых слов, тепловая фигура с золотым нимбом, 3D-кольцо из фото, перебор кадров, полёт обложек, буквы названия на каждый удар, финал с овалом ручкой | анонсы и «смотри, что я сделал», где решают музыка, ритм и фото |
+| <img src="system/styles/score/cover.png" width="140"> | **Score** | кино-видоискатель на весь экран: код бежит в глубину, частицы, HUD; строка кода становится партитурой с нотами, ноты — кадрами, кадры — видео; плашки висят в воздухе с тенью, субтитры «расшифровываются» и разлетаются в 3D, слова-удары | «как это сделано кодом», анонсы стиля, инструмента или процесса |
 
 Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили выходят регулярно, следите за обновлениями.
 
@@ -61,7 +62,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, Pixel Pal и Halo: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, Pixel Pal, Halo и Score: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, эмодзи Apple (скачиваются у вас одной командой), хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -90,7 +91,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ · halo/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ · halo/ · score/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · apple-emoji.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -131,6 +132,7 @@ node <плагин>/system/tools/apple-emoji.mjs --find heart
 - **iOS Glass**: one continuous camera, no hard cuts: real liquid glass with edge refraction, a neon object that morphs from button to menu, field, picker and checkmark, Notes inside a phone, notifications, a colour burst, and a logo drawn with light. Built on the shared `visual/ios.css` + `ios.js` library.
 - **Pixel Pal**: white dotted paper and a living pixel mini-Claude who does the work on screen: jumps, types, throws icons into a tiny "video.mp4" frame and hits Subscribe; header captions at the top with an orange key word and a hand-drawn underline. Made for step-by-step "how it works" videos.
 - **Halo**: cut to a ~90 BPM beat: a strobe of the first words, a thermal figure with a golden halo, a 3D ring of photos, rapid frame flips, flying covers, title letters on every beat and a hand-drawn oval in the finale. For launches and "look what I made" videos driven by music, rhythm and photos.
+- **Score**: a full-screen cinema viewfinder: code scrolling in depth, particles and a HUD; a line of code becomes a score of note-diamonds, notes become film frames, frames become a finished video. Plates float in the air with soft shadows, captions decode letter by letter and scatter in 3D, giant impact words. For "made with code" videos and launches of a style, tool or process.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
 
